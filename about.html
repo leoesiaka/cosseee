@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosse — About</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b0b0b;
+      --muted:#5f5f5f;
+      --line:#e9e9e9;
+      --footer:#efefef;
+      --shadow:0 14px 40px rgba(0,0,0,.12);
+      --toggle-size:72px;
+      --toggle-cell:36px;
+      --toggle-rest:#7a7a7a;
+      --toggle-hover:#000000;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    .container{
+      width:min(var(--max), calc(100% - 48px));
+      margin:0 auto;
+    }
+
+    /* HERO */
+    .hero{
+      position:relative;
+      min-height:100vh;
+      overflow:hidden;
+      background:#000;
+      isolation:isolate;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.38)),
+        url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=80') center center / cover no-repeat;
+      z-index:-2;
+      transform:scale(1.02);
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at 60% 40%, rgba(0,0,0,.08), rgba(0,0,0,.34));
+      z-index:-1;
+    }
+
+    .quick-nav{
+      position:absolute;
+      left:14px;
+      top:14px;
+      z-index:5;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      pointer-events:auto;
+    }
+
+    .brand-toggle{
+      width:var(--toggle-size);
+      height:var(--toggle-size);
+      display:grid;
+      grid-template-columns:var(--toggle-cell) var(--toggle-cell);
+      grid-template-rows:var(--toggle-cell) var(--toggle-cell);
+      background:transparent;
+      position:relative;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+
+    .toggle-part{
+      appearance:none;
+      border:0;
+      padding:0;
+      margin:0;
+      display:block;
+      width:var(--toggle-cell);
+      height:var(--toggle-cell);
+      background:var(--toggle-rest);
+      cursor:pointer;
+      transition:background .18s ease, transform .18s ease, filter .18s ease;
+    }
+
+    .toggle-part:hover,
+    .toggle-part:focus-visible{
+      background:var(--toggle-hover);
+      outline:none;
+    }
+
+    .toggle-part:hover{transform:translateY(-1px)}
+
+    .part-work{
+      grid-column:1;
+      grid-row:1;
+      border-radius:0;
+      background:var(--toggle-rest);
+    }
+
+    .part-about{
+      grid-column:1;
+      grid-row:2;
+      background:var(--toggle-rest);
+      border-top-right-radius:999px;
+    }
+
+    .part-contact{
+      grid-column:2;
+      grid-row:2;
+      background:var(--toggle-rest);
+      border-radius:0;
+    }
+
+    .spacer{
+      grid-column:2;
+      grid-row:1;
+      width:var(--toggle-cell);
+      height:var(--toggle-cell);
+      background:transparent;
+      pointer-events:none;
+    }
+
+    .quick-label{
+      min-width:110px;
+      background:transparent;
+      box-shadow:none;
+      padding:0;
+      color:#fff;
+      font-size:28px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-.05em;
+      text-transform:uppercase;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      user-select:none;
+      transform:translateY(1px);
+      white-space:nowrap;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      min-height:100vh;
+      display:flex;
+      align-items:flex-end;
+      padding:120px 0 64px;
+    }
+
+    .hero-copy{
+      width:min(var(--max), calc(100% - 48px));
+      margin:0 auto;
+      color:#fff;
+      display:grid;
+      grid-template-columns:180px minmax(0, 1fr);
+      gap:40px;
+      align-items:end;
+    }
+
+    .hero-kicker{
+      font-size:12px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      opacity:.88;
+      margin-bottom:14px;
+    }
+
+    .hero-title{
+      margin:0;
+      font-size:clamp(3rem, 7vw, 6.7rem);
+      line-height:.92;
+      letter-spacing:-.06em;
+      font-weight:800;
+      max-width:10ch;
+      text-wrap:balance;
+    }
+
+    .hero-sub{
+      max-width:660px;
+      margin:0 0 4px;
+      font-size:clamp(1rem, 1.5vw, 1.15rem);
+      line-height:1.7;
+      color:rgba(255,255,255,.9);
+    }
+
+    .hero-scroll{
+      position:absolute;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      z-index:2;
+      color:#fff;
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      opacity:.92;
+    }
+
+    .hero-scroll .chev{
+      width:16px;
+      height:16px;
+      border-right:2px solid #fff;
+      border-bottom:2px solid #fff;
+      transform:rotate(45deg)
+    }
+
+    /* INTRO SECTION */
+    .intro{
+      padding:72px 0 38px;
+      background:#fff;
+    }
+
+    .intro-grid{
+      display:grid;
+      grid-template-columns:180px minmax(0, 1fr);
+      gap:40px;
+      align-items:start;
+    }
+
+    .section-label{
+      font-size:12px;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      margin:4px 0 0;
+    }
+
+    .intro-copy{
+      max-width:760px;
+      font-size:clamp(1.05rem, 1.55vw, 1.2rem);
+      line-height:1.72;
+      margin:0;
+    }
+
+    .intro-copy p{margin:0 0 18px}
+    .intro-copy p:last-child{margin-bottom:0}
+
+    /* DNA */
+    .dna{
+      padding:26px 0 76px;
+      background:#fff;
+    }
+
+    .dna-head{
+      display:grid;
+      grid-template-columns:180px minmax(0, 1fr);
+      gap:40px;
+      margin-bottom:24px;
+    }
+
+    .eyebrow{
+      font-size:12px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      margin:0 0 12px;
+    }
+
+    .dna-title{
+      margin:0;
+      font-size:clamp(2rem, 4vw, 3.25rem);
+      line-height:1;
+      letter-spacing:-.05em;
+      font-weight:800;
+      max-width:12ch;
+    }
+
+    .dna-sub{
+      margin:12px 0 0;
+      max-width:800px;
+      color:var(--muted);
+      font-size:1.02rem;
+      line-height:1.8;
+    }
+
+    .principles{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:18px;
+      margin-top:34px;
+    }
+
+    .principle{
+      border-top:1px solid var(--line);
+      padding-top:18px;
+    }
+
+    .principle h3{
+      margin:0 0 10px;
+      font-size:1rem;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    .principle p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.75;
+      font-size:.98rem;
+    }
+
+    /* FULL WIDTH BANNER */
+    .banner{
+      position:relative;
+      min-height:360px;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      background:
+        linear-gradient(90deg, rgba(12,12,12,.62), rgba(12,12,12,.22)),
+        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80') center center / cover no-repeat;
+      color:#fff;
+    }
+
+    .banner-inner{
+      width:min(var(--max), calc(100% - 48px));
+      margin:0 auto;
+      padding:48px 0;
+      display:grid;
+      grid-template-columns:180px minmax(0, 1fr);
+      gap:40px;
+      align-items:center;
+    }
+
+    .banner h2{
+      margin:0 0 16px;
+      font-size:clamp(2rem, 5vw, 4.3rem);
+      line-height:.95;
+      letter-spacing:-.06em;
+      font-weight:800;
+      max-width:10ch;
+    }
+
+    .banner p{
+      margin:0 0 22px;
+      max-width:760px;
+      font-size:clamp(1rem, 1.45vw, 1.12rem);
+      line-height:1.75;
+      color:rgba(255,255,255,.92);
+    }
+
+    .cta-row{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:0 20px;
+      border-radius:999px;
+      font-size:.95rem;
+      font-weight:700;
+      letter-spacing:.02em;
+      border:1px solid transparent;
+      transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+
+    .btn-light{
+      background:#fff;
+      color:#000;
+    }
+
+    .btn-dark{
+      background:transparent;
+      color:#fff;
+      border-color:rgba(255,255,255,.7);
+    }
+
+    /* EXTRA COPY + WORK */
+    .after-banner{
+      padding:78px 0 80px;
+      background:#fff;
+    }
+
+    .after-grid{
+      display:grid;
+      grid-template-columns:180px minmax(0, 1fr);
+      gap:40px;
+    }
+
+    .after-copy{
+      max-width:780px;
+      font-size:clamp(1.02rem, 1.45vw, 1.12rem);
+      line-height:1.8;
+      color:#111;
+      margin:0;
+    }
+
+    .work-strip{
+      margin-top:30px;
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:18px;
+    }
+
+    .work-card{
+      display:block;
+      border-top:1px solid rgba(0,0,0,.08);
+      padding-top:16px;
+      background:transparent;
+    }
+
+    .work-thumb{
+      aspect-ratio:4 / 3;
+      overflow:hidden;
+      border-radius:18px;
+      background:#f2f2f2;
+      box-shadow:0 12px 28px rgba(0,0,0,.08);
+      margin-bottom:12px;
+    }
+
+    .work-thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .35s ease;
+    }
+
+    .work-card:hover .work-thumb img{transform:scale(1.04)}
+
+    .work-card h3{
+      margin:0 0 8px;
+      font-size:1rem;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+
+    .work-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:.96rem;
+    }
+
+    /* CONTACT CTA */
+    .contact-cta{
+      padding:0 0 64px;
+      background:#fff;
+    }
+
+    .contact-panel{
+      border-top:1px solid var(--line);
+      padding-top:32px;
+      display:grid;
+      grid-template-columns:180px minmax(0, 1fr);
+      gap:40px;
+    }
+
+    .contact-box{
+      background:#fafafa;
+      border:1px solid #ececec;
+      border-radius:24px;
+      padding:28px;
+      box-shadow:0 10px 30px rgba(0,0,0,.04);
+    }
+
+    .contact-box h2{
+      margin:0 0 12px;
+      font-size:clamp(1.8rem, 3.8vw, 3rem);
+      line-height:1;
+      letter-spacing:-.05em;
+    }
+
+    .contact-box p{
+      margin:0 0 22px;
+      color:var(--muted);
+      line-height:1.75;
+      max-width:720px;
+    }
+
+    .contact-details{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px;
+      margin-top:24px;
+    }
+
+    .detail{
+      padding:16px 0 0;
+      border-top:1px solid var(--line);
+    }
+
+    .detail span{
+      display:block;
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    .detail strong{
+      display:block;
+      font-size:1rem;
+      line-height:1.55;
+      font-weight:700;
+    }
+
+    /* FOOTER */
+    .site-footer{
+      background:var(--footer);
+      border-top:1px solid #ddd;
+      padding:18px 24px;
+      font-size:14px;
+    }
+
+    .footer-inner{
+      width:min(var(--max), 100%);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      color:#222;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a:hover{text-decoration:underline}
+
+    .back-top{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:#000;
+      font-weight:500;
+      white-space:nowrap;
+    }
+
+    .back-top .arrow{
+      font-size:26px;
+      line-height:1;
+      transform:translateY(-1px);
+    }
+
+    .copyright{color:#111; white-space:nowrap}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      :root{--toggle-size:64px; --toggle-cell:32px}
+      .hero-copy,
+      .intro-grid,
+      .dna-head,
+      .banner-inner,
+      .after-grid,
+      .contact-panel{
+        grid-template-columns:1fr;
+        gap:18px;
+      }
+
+      .principles{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+      }
+
+      .work-strip,
+      .contact-details{
+        grid-template-columns:1fr;
+      }
+
+      .hero-content{padding-top:110px}
+      .hero-copy{padding-bottom:0}
+      .quick-nav{left:10px; top:10px}
+    }
+
+    @media (max-width: 640px){
+      .container,
+      .hero-copy,
+      .banner-inner{width:min(var(--max), calc(100% - 28px));}
+
+      .intro,
+      .dna,
+      .after-banner,
+      .contact-cta{padding-left:0; padding-right:0}
+
+      .principles{grid-template-columns:1fr}
+      .quick-label{display:none}
+      .hero-content{padding-top:100px}
+      .hero-title{max-width:100%}
+      .banner{min-height:auto}
+      .banner-inner{padding:42px 0}
+    }
+    @media (max-width: 640px){
+  .hero-inner{
+    padding:120px 18px 72px;
+  }
+
+  .work{
+    padding:54px 16px 24px;
+  }
+
+  .work-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:12px;
+  }
+
+  .work-card .thumb{
+    aspect-ratio:1 / 1.2;
+  }
+
+  .work-card .name{
+    font-size:.85rem;
+  }
+
+  .work-card .sub{
+    font-size:.8rem;
+  }
+
+  .quick-nav{
+    left:10px;
+    top:10px;
+  }
+
+  .quick-label{
+    display:block;
+    min-width:86px;
+    font-size:22px;
+  }
+}
+  </style>
+</head>
+<body id="top">
+  <main>
+    <section class="hero">
+      <div class="quick-nav" aria-label="Quick navigation">
+        <div class="brand-toggle" aria-label="Quick menu">
+          <button class="toggle-part part-work" type="button" data-label="WORK" data-link="work.html" aria-label="Go to work page"></button>
+          <div class="spacer" aria-hidden="true"></div>
+          <button class="toggle-part part-about" type="button" data-label="ABOUT" data-link="about.html" aria-label="Go to about page"></button>
+          <button class="toggle-part part-contact" type="button" data-label="CONTACT" data-link="contact.html" aria-label="Go to contact page"></button>
+        </div>
+        <div class="quick-label" id="quickLabel">ABOUT</div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div>
+            <div class="hero-kicker">About</div>
+            <h1 class="hero-title">Our Footprint</h1>
+          </div>
+          </div>
+      </div>
+
+      <a class="hero-scroll" href="#about" aria-label="Scroll to about section">
+        <span>Scroll</span>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <section class="intro" id="about">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="section-label">About</div>
+          <div class="intro-copy">
+            <p>
+              We are a creative agency focused on building brand stories that feel clear, human, and memorable.
+              Our work blends strategy, design, and execution to help brands move with confidence.
+            </p>
+            <p>
+              We do not just create polished visuals. We shape ideas, refine direction, and turn ambition into something people can see, feel, and remember.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dna">
+      <div class="container">
+        <div class="dna-head">
+          <div class="eyebrow">Our DNA</div>
+          <div>
+            <h2 class="dna-title">The principles that shape the brands we build.</h2>
+            <p class="dna-sub">
+              We're not defined by what we make, we're defined by how we make it. These four principles guide every decision,
+              every idea, and every piece of work that leaves our doors.
+            </p>
+            <a class="btn btn-dark" href="services.html" style="margin-top:18px;">Explore Services</a>
+          </div>
+        </div>
+
+        <div class="principles">
+          <article class="principle">
+            <h3>Heart</h3>
+            <p>We put everything we have into everything we do.</p>
+          </article>
+          <article class="principle">
+            <h3>Can Do</h3>
+            <p>We go to any length to deliver on our promises.</p>
+          </article>
+          <article class="principle">
+            <h3>Will Do</h3>
+            <p>We deliver impactful ideas that challenge the status quo.</p>
+          </article>
+          <article class="principle">
+            <h3>Ecclectic</h3>
+            <p>Youthful, mold-breaking, tangential thinking and delivery.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+        <section class="banner">
+      <div class="banner-inner">
+        <div class="eyebrow" style="color:rgba(255,255,255,.88);">Selected Work</div>
+        <div>
+          <h2>Ideas that deliver.</h2>
+          <p>
+            We create focused work that helps brands grow, connect, and stand out.
+          </p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="after-banner">
+      <div class="container">
+        <div class="after-grid">
+          <div class="section-label">More</div>
+          <div>
+            <p class="after-copy">
+              Our approach is built for modern brands that need clarity, consistency, and a voice that cuts through.
+              Whether we are building a visual identity, shaping a campaign, or refining a digital presence, we focus on work that feels sharp, relevant, and useful.
+            </p>
+
+                        <div class="work-strip">
+              <div class="work-card">
+                <h3>Strategy</h3>
+                <p>Clear direction shaped around business goals and audience needs.</p>
+              </div>
+              <div class="work-card">
+                <h3>Creative</h3>
+                <p>Brand ideas designed to feel sharp, fresh, and memorable.</p>
+              </div>
+              <div class="work-card">
+                <h3>Execution</h3>
+                <p>Strong delivery across every touchpoint, from launch to rollout.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Modern Slavery Statement</a>
+      </div>
+
+      <a class="back-top" href="#top" aria-label="Back to top">
+        <span>Back to top</span>
+        <span class="arrow" aria-hidden="true">↑</span>
+      </a>
+
+      <div class="copyright">© Cosse</div>
+    </div>
+  </footer>
+
+  <script>
+    const quickLabel = document.getElementById('quickLabel');
+    const parts = document.querySelectorAll('.toggle-part');
+
+    parts.forEach((part) => {
+      const label = part.dataset.label || 'ABOUT';
+      const link = part.dataset.link || '#';
+
+      part.addEventListener('mouseenter', () => {
+        quickLabel.textContent = label;
+      });
+
+      part.addEventListener('focus', () => {
+        quickLabel.textContent = label;
+      });
+
+      part.addEventListener('mouseleave', () => {
+        quickLabel.textContent = 'ABOUT';
+      });
+
+      part.addEventListener('blur', () => {
+        quickLabel.textContent = 'ABOUT';
+      });
+
+      part.addEventListener('click', () => {
+        window.location.href = link;
+      });
+    });
+  </script>
+</body>
+</html>
